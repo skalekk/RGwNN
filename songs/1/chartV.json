@@ -87,11 +87,11 @@
         { "time": 40700, "lane": "R" },
         { "time": 40800, "lane": "MR" },
 
-        { "time": 41800, "lane": "MR" },
-        { "time": 41900, "lane": "ML" },
+        { "time": 41900, "lane": "MR" },
+        { "time": 42000, "lane": "ML" },
 
-        { "time": 42800, "lane": "ML" },
-        { "time": 42950, "lane": "MR" },
+        { "time": 42950, "lane": "ML" },
+        { "time": 43100, "lane": "MR" },
 
         { "time": 44100, "lane": "L", "comment" : "Back and forth"},
         { "time": 44100, "lane": "ML" },
@@ -102,7 +102,19 @@
         { "time": 45300, "lane": "ML" },
 
         { "time": 46300, "lane": "MR", "comment": "No time to breathe"},
-        { "time": 46800, "lane": "ML" },
-        { "time": 47000, "lane": "L" }
+        { "time": 46400, "lane": "ML" },
+        { "time": 46700, "lane": "L" },
+        { "time": 47000, "lane": "ML" },
+        { "time": 47500, "lane": "MR" },
+        { "time": 47700, "lane": "L" },
+        { "time": 47900, "lane": "MR" },
+
+        { "time": 48200, "lane": "MR", "comment": "Focus after focus"},
+        { "time": 48200, "lane": "R"},
+        { "time": 48400, "lane": "ML"},
+
+        { "time": 49400, "lane": "ML"},
+        { "time": 49400, "lane": "L"},
+        { "time": 49600, "lane": "MR"}
     ]
-}
+} 
