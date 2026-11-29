@@ -134,13 +134,13 @@
             let difference = closestNote.position - target
             let distance = Math.abs(difference)
 
-            if (distance <= 1) {
+            if (distance <= 2) {
                 closestNote.hit = true
                 rankMessage(1)
-            } else if (distance <= 2.5) {
+            } else if (distance <= 3) {
                 closestNote.hit = true
                 rankMessage(2)
-            } else if (distance <= 3.5) {
+            } else if (distance <= 4) {
                 closestNote.hit = true
                 rankMessage(3)
             }
