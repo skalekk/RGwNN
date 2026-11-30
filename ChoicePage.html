@@ -44,13 +44,13 @@
         loadSongInfo(1)
         const Difficulty = ["D", "G", "B", "V"];
         var choice = 0
-        $("#Difficulty").attr("value", Difficulty[choice])
+        $("#Difficulty").text(Difficulty[choice])
         $("#previousDiff").click(function() {
             if (diffChoice > 0) {
                 diffChoice--;
             }
 
-            $("#Difficulty").val(Difficulty[diffChoice]);
+            $("#Difficulty").text(Difficulty[diffChoice]);
         });
 
         $("#nextDiff").click(function() {
@@ -58,7 +58,7 @@
                 diffChoice++;
             }
 
-            $("#Difficulty").val(Difficulty[diffChoice]);
+            $("#Difficulty").text(Difficulty[diffChoice]);
         });
         $("#previousSong").click(function() {
             if (songChoice > 1) {
@@ -122,13 +122,13 @@
         background: #000;
         font-weight: 900;
     }
-    #previousSong{
+    .previous{
         background-image: url("assets\\exported\\arrow backward icon.png");
         width: 35px;
         height: 45px;
         background-color: transparent;
     }
-    #nextSong{
+    .next{
         background-image: url("assets\\exported\\arrow forward icon.png");
         width: 35px;
         height: 45px;
@@ -192,10 +192,14 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-12">
-                                <button type="button" id="previousDiff">previous</button>
-                                <input type="text" id="Difficulty" disabled>
-                                <button type="button" id="nextDiff">next</button>
+                            <div class="col-4">
+                                <button type="button" class="previous" id="previousDiff">ㅤ</button>
+                            </div>
+                            <div class="col-4">
+                                <p id="Difficulty"></p>
+                            </div>
+                            <div class="col-4">
+                                <button type="button" class="next" id="nextDiff">ㅤ</button>
                             </div>
                         </div>
                     </form>
@@ -205,13 +209,11 @@
         <div class="col-5">
             <div id="songInfo">
                 <p id="songName"></p>
-
                 <form id="SongChoice">
-                    <button type="button" id="previousSong">ㅤ</button>
+                    <button type="button" class="previous" id="previousSong">ㅤ</button>
                     <img src="" alt="" id="songVinyl">
-                    <button type="button" id="nextSong">ㅤ</button>
+                    <button type="button" class="next" id="nextSong">ㅤ</button>
                 </form>
-
                 <p id="songArtist"></p>
             </div>
         </div>
