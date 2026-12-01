@@ -278,7 +278,7 @@
                 $("#scoreSummary").text("Score: " + score)
 
                 if(combo == noteCount){
-                    $("#summaryCombo").text("Perfect combo: " + bestCombo + "!").css("color", "pink")
+                    $("#summaryCombo").text("Perfect combo: " + bestCombo + "!").css("color", "#bc4a9b")
                 }
                 else{
                     $("#summaryCombo").text("highest combo: " + bestCombo)
@@ -310,6 +310,9 @@
                 return
         }
     $(function(){
+        if (window.chrome) {
+            document.body.classList.add("chromium");
+        }
         rythm = 50
         combo = 0
         missCount = 0
@@ -319,22 +322,23 @@
         $("#songAudio").prop("volume", 0.5)
         
         $(document).on("keydown", async function(event){
-            if (!songStarted) {
+                if (!songStarted) {
 
-                try {
-                    $("#songAudio").prop("volume", (0.075 * volume))
-                    $('#mv').trigger('play')
-                    $("#songAudio").trigger('play')
-                    songStarted = true
-                    songStart = performance.now()
+                    try {
+                        $("#startInfo").text("")
+                        $("#songAudio").prop("volume", (0.075 * volume))
+                        $('#mv').trigger('play')
+                        $("#songAudio").trigger('play')
+                        songStarted = true
+                        songStart = performance.now()
 
-                    requestAnimationFrame(chartUpdate)
-                } catch (error) {
-                    console.error("Could not start song:", error)
+                        requestAnimationFrame(chartUpdate)
+                    } catch (error) {
+                        console.error("Could not start song:", error)
+                    }
+
+                    return
                 }
-
-                return
-            }
             if (event.code === "Space" && songStarted) {
                 pauseGame()
             }  
@@ -374,17 +378,31 @@
             }
 
         })
-        $(document).on("blur", function(){
-            if(!paused)
+        $(window).on("blur", function(){
+            if(!paused && songStarted)
                 pauseGame()
         })
+        $(document).on("visibilitychange", function(){
+            if (document.hidden && !paused) {
+                pauseGame();
+            }
+        });
     })
 </script>
 <style>
     html, body {
-        height: 100%;
         width: 100%;
-        image-rendering: pixelated;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .main {
+        box-sizing: border-box;
+        height: 100vh;
+        min-height: 0;
+        padding: 1vh;
     }
     .noteL{
         background-color: #bc4a9b;
@@ -509,10 +527,11 @@
 
     #mv {
         position: absolute;
-
-        left: 19%;
-        top: 41.3%;
-
+        left: 50%;
+        top: 52%;
+        width: 389px;
+        height: 210px;
+        transform: translate(-50%, -50%);
         object-fit: fill;
     }
     #controlInfo {
@@ -534,14 +553,19 @@
     video::-webkit-media-controls {
         display: none;
     }
+    #startInfo{
+        color: #bc4a9b;
+    }
+    .chromium #mv {
+        top: 52.09116%;
+    }
 </style>
 <audio id="hitSound" src="assets/sounds/hit.mp3"></audio>
 <audio id="hitSoundP" src="assets/sounds/perfectHit.mp3"></audio>
 <audio id="songAudio"></audio>
-<div class="container-fluid main center">
     <div class="container-fluid main center">
         <div id="gameArea">
-            <div class="row w-200">
+            <div class="row">
             <div class="container col-6" id="visualArea">
             <div class="col-12 h-100 bg-primary visualArea">
                 <video controls width="389" id="mv" height="210" muted>
@@ -615,6 +639,7 @@
                 </div>
             </div>
             <div id="controlInfo" class="font">
+                <p id="startInfo">Press any button to start playing!</p>
                 <p id="restartInfo">Press "R" to restart song</p>
                 <p id="pauseInfo">Press "Space" to pause the game,</p>
                 <p>game pauses automatically on lost focus.</p>
@@ -625,8 +650,6 @@
             </div>
         </div>
     </div>
-</div>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 </body>
 </html>
