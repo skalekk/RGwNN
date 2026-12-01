@@ -51,36 +51,50 @@
             position: 0
         }
     }
-    let volume = 1 //later change it to take a value set by a user in the choice screen
-    let volumeHit = 4 //later change it to take a value set by a user in the choice screen
-    let volumeHitP = 5 //later change it to take a value set by a user in the choice screen
+    let volume = localStorage.getItem("songVol")
+    let volumeHit = localStorage.getItem("hitVol")
+    let volumeHitP = localStorage.getItem("hitPVol")
     let songStarted
     let rythm //how fast is note going modifier
-    let combo
-    let missCount
+    let combo = 0
+    let bestCombo = 0
+    let noteCount = 0
+    let missCount = 0
+    let perfectCount = 0
+    let goodCount = 0
+    let badCount = 0
     let score = 0
-    let notPaused
+    let paused = false
+    let pauseStart = 0
     let chart
     let nextNote = 0
     let songStart
     let path = "songs/1/chartV.json"
     let chartFinished = false
     let activeNotes = []
-    let song = localStorage.getItem("song");
-    let difficulty = localStorage.getItem("diff");
-    let chartPath = `songs/${song}/chart${difficulty}.json`;
+    let song = localStorage.getItem("song")
+    let difficulty = localStorage.getItem("diff")
+    let chartPath = `songs/${song}/chart${difficulty}.json`
+    $("#ChartFinish").attr("hidden", true)
 
         async function loadChart() {
             const response = await fetch(chartPath)
             chart = await response.json()
             
-            $("#songAudio").attr("src", `songs/${song}/song.wav`);
+            $("#songAudio").attr("src", `songs/${song}/song.wav`)
+            $("#mv").attr("src", `songs/${song}/mv.mp4`)
+            $("#mv").prop("controls", false)
 
         }
 
         function chartUpdate(timestamp) {
             let elapsed = timestamp - songStart
             let travelTime = (58.9 / rythm) * 1000
+
+            if (paused) {
+                requestAnimationFrame(chartUpdate)
+                return
+            }
 
             while (
                 nextNote < chart.notes.length &&
@@ -100,20 +114,20 @@
         }
         function spawnNote(laneName) {
             const element = $("<div></div>")
-                .addClass("note" + laneName);
+                .addClass("note" + laneName)
 
-            $("#spawn" + laneName).append(element);
+            $("#spawn" + laneName).append(element)
 
             const note = {
                 element: element,
                 laneName: laneName,
                 position: 0,
                 hit: false
-            };
+            }
 
-            activeNotes.push(note);
+            activeNotes.push(note)
 
-            noteMove(note);
+            noteMove(note)
         }
         function hitCheck(laneName) {
 
@@ -152,7 +166,7 @@
 
             function moveNote(timestamp) {
 
-                if (!notPaused) {
+                if (paused) {
                     lastTime = 0
                     requestAnimationFrame(moveNote)
                     return
@@ -177,7 +191,7 @@
                 }
 
                 // Note was missed
-                if (note.position >= 60.8) {
+                if (note.position >= 61) {
                     rankMessage()
                     removeNote(note)
                     return
@@ -205,85 +219,129 @@
             switch(rank) {
                 case 1:
                     score += 100
+                    perfectCount++
                     combo++
+                    bestCombo = Math.max(bestCombo, combo)
+                    noteCount++
+                    $("#comboInfo").text("Combo: " + combo)
                     $("#scoreInfo").text("Score: " + score)
-                    $("#rankInfo").text("Clean")
+                    $("#rankInfo").text("Rank: Clean")
                     hitSoundP.currentTime = 0
                     hitSoundP.play()
                     break
                 case 2:
                     score += 50
+                    goodCount++
                     combo++
+                    bestCombo = Math.max(bestCombo, combo)
+                    noteCount++
+                    $("#comboInfo").text("Combo: " + combo)
                     $("#scoreInfo").text("Score: " + score)
-                    $("#rankInfo").text("Alright")
+                    $("#rankInfo").text("Rank: Alright")
                     hitSound.currentTime = 0
                     hitSound.play()
                     break
                 case 3:
                     score += 25
                     combo++
+                    bestCombo = Math.max(bestCombo, combo)
+                    badCount++
+                    noteCount++
+                    $("#comboInfo").text("Combo: " + combo)
                     $("#scoreInfo").text("Score: " + score)
-                    $("#rankInfo").text("Sluggish")
+                    $("#rankInfo").text("Rank: awful")
                     hitSound.currentTime = 0
                     hitSound.play()
                     break
                 default:
                     combo = 0
                     missCount++
+                    noteCount++
                     if(score != 0){
                         score -= 10
                         $("#scoreInfo").text("Score: " + score)
                     }
+                    $("#comboInfo").text("Combo: " + combo)
                     $("#missInfo").text("Misses: " + missCount)
-                    $("#rankInfo").text("Miss")
+                    $("#rankInfo").text("Rank: Miss")
                     break
                 } 
         }
         function checkGameFinished() {
             if (chartFinished && activeNotes.length === 0) {
                 console.log("Chart finished!")
-                 const audio = $("#songAudio")[0];
+                $("#ChartFinish").removeAttr("hidden")
+                $("#summaryPerfect").text("Cleans: " + perfectCount)
+                $("#summaryGood").text("Alrights: " + goodCount)
+                $("#summaryBad").text("Awfuls: " + badCount)
+                $("#summaryMiss").text("Misses: " + missCount)
+                $("#scoreSummary").text("Score: " + score)
 
-                audio.pause();
-                audio.currentTime = 0;
+                if(combo == noteCount){
+                    $("#summaryCombo").text("Perfect combo: " + bestCombo + "!").css("color", "pink")
+                }
+                else{
+                    $("#summaryCombo").text("highest combo: " + bestCombo)
+                }
+                $("#mv").trigger('pause')
+                $("#songAudio").trigger('pause')
             }
         }
         window.onload = function(){
             console.log("Retrieved:", localStorage.getItem("diff"))
             console.log("Retrieved:", localStorage.getItem("song"))
         }
+        function pauseGame(){
+            if (!paused) {
+                    paused = true
+                    pauseStart = performance.now()
+                    $("#pauseIcon").removeAttr("hidden")
+                    $("#songAudio").trigger('pause')
+                    $("#mv").trigger('pause')
+                } else {
+                    const pauseDuration = performance.now() - pauseStart
+                    songStart += pauseDuration
+                    paused = false
+                    $("#pauseIcon").attr("hidden", true)
+                    $("#songAudio").trigger('play')
+                    $("#mv").trigger('play')
+                }
+
+                return
+        }
     $(function(){
-        notPaused = true
         rythm = 50
         combo = 0
         missCount = 0
-        $("#hitSoundP").prop("volume", (0.075 * volumeHitP));
-        $("#hitSound").prop("volume", (0.075 * volumeHit));
+        $("#hitSoundP").prop("volume", (0.075 * volumeHitP))
+        $("#hitSound").prop("volume", (0.075 * volumeHit))
         loadChart()
-        $("#songAudio").prop("volume", 0.5);
+        $("#songAudio").prop("volume", 0.5)
         
         $(document).on("keydown", async function(event){
             if (!songStarted) {
-                const audio = $("#songAudio")[0];
 
                 try {
-                    $("#songAudio").prop("volume", (0.075 * volume));
-                    await audio.play();
-                    songStarted = true;
-                    songStart = performance.now();
+                    $("#songAudio").prop("volume", (0.075 * volume))
+                    $('#mv').trigger('play')
+                    $("#songAudio").trigger('play')
+                    songStarted = true
+                    songStart = performance.now()
 
-                    requestAnimationFrame(chartUpdate);
+                    requestAnimationFrame(chartUpdate)
                 } catch (error) {
-                    console.error("Could not start song:", error);
+                    console.error("Could not start song:", error)
                 }
 
-                return;
+                return
             }
-
-            
-            
+            if (event.code === "Space" && songStarted) {
+                pauseGame()
+            }  
             for (const [laneName, lane] of Object.entries(lanes)) {
-
+                if(event.key.toLowerCase() == "r"){
+                    location.reload()
+                }
                 if (event.key.toLowerCase() === lane.key.toLowerCase() && !lane.pressed) {
 
                     lane.pressed = true
@@ -316,33 +374,38 @@
             }
 
         })
+        $(document).on("blur", function(){
+            if(!paused)
+                pauseGame()
+        })
     })
 </script>
 <style>
     html, body {
         height: 100%;
         width: 100%;
+        image-rendering: pixelated;
     }
     .noteL{
-        background-color: #e86a73;
+        background-color: #bc4a9b;
         width: 50px;
         height: 10px;
         transform: translateY(1vh);
     }
     .noteML{
-        background-color: #bc4a9b;
+        background-color: #f5a097;
         width: 50px;
         height: 10px;
         transform: translateY(1vh);
     } 
     .noteMR{
-        background-color: #23674e;
+        background-color: #59c135;
         width: 50px;
         height: 10px;
         transform: translateY(1vh);
     }
     .noteR{
-        background-color: #b9bffb;
+        background-color: #20d6c7;
         width: 50px;
         height: 10px;
         transform: translateY(1vh);
@@ -376,65 +439,194 @@
     }
     .main{
         padding: 1vh;
-        background-color: gray;
+        background-color: black;
         height: 100%;
+        color: white;
     }
     .font{
         font-family: 'Doto' ,sans-serif;
         font-weight: 900;
+    }
+    #gameArea {
+    position: relative;
+    width: 50vw;
+    }
+
+    #ChartFinish {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+
+        width: 100%;
+        height: 100%;
+        margin: 0;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background-color: rgba(0, 0, 0, 0.75);
+
+        color: white;
+    }
+
+    #ChartFinish > div {
+        width: auto;
+    }
+    .btns {
+        border: 2px solid #6d758d;
+        background: #333941;
+        font-family: "Doto", sans-serif;
+        font-weight: 900;
+        color: white;
+        cursor: pointer;
+    }
+    .btns:hover {
+        border: 2px solid #8b93af;
+        background: #4a5462;
+        font-family: "Doto", sans-serif;
+        font-weight: 900;
+        color: white;
+        cursor: pointer;
+    }
+    .spawnBg{
+        background-color: #4a5462;
+        border: 1px solid #333941;
+        border-bottom: none;
+    }
+    .spawnBgEnd{
+        background-color: #4a5462;
+        height: 60px;
+        border: 1px solid #333941;
+        border-top: none;
+    }
+    .visualArea {
+        position: relative;
+        background-image: url("assets\\exported\\play bg.png");
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+    }
+
+    #mv {
+        position: absolute;
+
+        left: 19%;
+        top: 41.3%;
+
+        object-fit: fill;
+    }
+    #controlInfo {
+        position: absolute;
+
+        left: 25%;
+        top: 10%;
+
+        object-fit: fill;
+    }
+    #pauseIcon {
+        position: absolute;
+
+        left: 55%;
+        top: 40%;
+
+        object-fit: fill;
+    }
+    video::-webkit-media-controls {
+        display: none;
     }
 </style>
 <audio id="hitSound" src="assets/sounds/hit.mp3"></audio>
 <audio id="hitSoundP" src="assets/sounds/perfectHit.mp3"></audio>
 <audio id="songAudio"></audio>
 <div class="container-fluid main center">
-    <div class="row w-50">
-        <div class="container col-6" id="visualArea">
-            <div class="col-12 h-100 bg-primary">a</div>
+    <div class="container-fluid main center">
+        <div id="gameArea">
+            <div class="row w-200">
+            <div class="container col-6" id="visualArea">
+            <div class="col-12 h-100 bg-primary visualArea">
+                <video controls width="389" id="mv" height="210" muted>
+                    <source src="" type="video/mp4">
+                </video>
+            </div>
         </div>
         <div id="noteArea" class="container col-6">
             <div class="row w-50 h-75">
-                <div id="spawnL" class="col-3 center">
+                <div id="spawnL" class="col-3 center spawnBg">
                 </div>
-                <div id="spawnML" class="col-3 center">
+                <div id="spawnML" class="col-3 center spawnBg">
                 </div>
-                <div id="spawnMR" class="col-3 center">
+                <div id="spawnMR" class="col-3 center spawnBg">
                 </div>
-                <div id="spawnR" class="col-3 center">
+                <div id="spawnR" class="col-3 center spawnBg">
+                </div>
+                </div>
+                    <div class="row w-50 h-25">
+                        <div class="col-3 center keyL spawnBgEnd">
+                            <img id="keyL" src="assets\exported\KeyUnpressed.png" alt="unpressed key">
+                            <p id="keyLInfo" class="font">D</p>
+                        </div> 
+                        <div id="b2" class="col-3 center keyML spawnBgEnd">
+                            <img id="keyML" src="assets\exported\KeyUnpressed.png" alt="unpressed key">
+                            <p id="keyMLInfo" class="font" >F</p>
+                        </div> 
+                        <div id="b3" class="col-3 center keyMR spawnBgEnd">
+                            <img id="keyMR" src="assets\exported\KeyUnpressed.png" alt="unpressed key">
+                            <p id="keyMRInfo" class="font">J</p>
+                        </div>
+                        <div id="b4" class="col-3 center keyR spawnBgEnd">
+                            <img id="keyR" src="assets\exported\KeyUnpressed.png" alt="unpressed key">
+                            <p id="keyRInfo" class="font">K</p>
+                        </div>
+                        <div class="row" id="info">
+                            <div class="col-3">
+                                <p id="scoreInfo" class="font">Score: 0</p>
+                            </div>
+                            <div class="col-3">
+                                <p id="missInfo" class="font">Misses: 0</p>
+                            </div>
+                            <div class="col-3">
+                                <p id="rankInfo" class="font">Rank: </p>
+                            </div>
+                            <div class="col-3">
+                                <p id="comboInfo" class="font">Combo: </p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="row w-50 h-25">
-                <div class="col-3 center keyL">
-                    <img id="keyL" src="assets\exported\KeyUnpressed.png" alt="unpressed key">
-                    <p id="keyLInfo" class="font">D</p>
-                </div> 
-                <div id="b2" class="col-3 center keyML">
-                    <img id="keyML" src="assets\exported\KeyUnpressed.png" alt="unpressed key">
-                    <p id="keyMLInfo" class="font" >F</p>
-                </div> 
-                <div id="b3" class="col-3 center keyMR">
-                    <img id="keyMR" src="assets\exported\KeyUnpressed.png" alt="unpressed key">
-                    <p id="keyMRInfo" class="font">J</p>
+            </div>
+            <div id="ChartFinish" hidden>
+                <div class="font">
+                    <p id="scoreSummary"></p>
+                    <p id="summaryPerfect"></p>
+                    <p id="summaryGood"></p>
+                    <p id="summaryBad"></p>
+                    <p id="summaryCombo"></p>
+                    <p id="summaryMiss"></p>
                 </div>
-                <div id="b4" class="col-3 center keyR">
-                    <img id="keyR" src="assets\exported\KeyUnpressed.png" alt="unpressed key">
-                    <p id="keyRInfo" class="font">K</p>
-                </div>
+
                 <div class="center">
-                    <div class="col-3 center">
-                        <p id="scoreInfo" class="font">Score: 0</p>
-                    </div>
-                    <div class="col-3 center">
-                        <p id="missInfo" class="font">Misses: 0</p>
-                    </div>
-                    <div class="col-3 center">
-                        <p id="rankInfo" class="font">ㅤ</p>
-                    </div>
+                    <button onclick="location.href='ChoicePage.html'" class="btns">
+                        Choose track
+                    </button>
+                    <button onclick="location.href='PlayPage.html'" class="btns">
+                        Replay song
+                    </button>
                 </div>
+            </div>
+            <div id="controlInfo" class="font">
+                <p id="restartInfo">Press "R" to restart song</p>
+                <p id="pauseInfo">Press "Space" to pause the game,</p>
+                <p>game pauses automatically on lost focus.</p>
+                <button onclick="location.href='ChoicePage.html'" class="btns">Back to track select</button>
+            </div>
+            <div id="pauseIcon" hidden>
+                <img src="assets\exported\arrow forward icon.png" alt="pause" width="70" height="90">
             </div>
         </div>
     </div>
 </div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 </body>
 </html>
