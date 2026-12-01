@@ -12,77 +12,93 @@
     <title>RGwNN</title>
 </head>
 <script>
-    let SongInfo;
-    let songChoice = 1;
-    let diffChoice = 0;
+    let SongInfo
+    let songChoice = 1
+    let diffChoice = 1
     async function loadSongInfo(id) {
-        let pathInfo = `songs/${id}/info.json`;
+        let pathInfo = `songs/${id}/info.json`
         let pathVinyl = `songs/${id}/vinyl.gif`
         try {
-            const response = await fetch(pathInfo);
+            const response = await fetch(pathInfo)
             if (!response.ok) {
-                throw new Error("Couldn't load song information");
+                throw new Error("Couldn't load song information")
             }
 
-            SongInfo = await response.json();
+            SongInfo = await response.json()
             $("#songVinyl")
                 .attr("src", pathVinyl)
                 .attr("alt", `vinyl for song ${SongInfo.SongName}`)
             $("#songName").text("Title: " + SongInfo.SongName)
-            $("#songArtist").text("Artist: " + SongInfo.Artist);
-            console.log(SongInfo);
+            $("#songArtist").text("Artist: " + SongInfo.Artist)
+            console.log(SongInfo)
         } catch (error) {
-            console.error("failed to load the songs info or image");
+            console.error("failed to load the songs info or image")
             $("#songVinyl")
                 .attr("src", "assets\\exported\\lack of vinyl.png")
                 .attr("alt", `lack of vinyl`)
             $("#songName").text("Title: " + "We dont have that")
-            $("#songArtist").text("Artist: " + "Who knows?");
+            $("#songArtist").text("Artist: " + "Who knows?")
         }
     }
     $(function(){
         loadSongInfo(1)
-        const Difficulty = ["D", "G", "B", "V"];
+        const Difficulty = ["D", "G", "B", "V"]
         var choice = 0
-        $("#Difficulty").text(Difficulty[choice])
+        $("#Difficulty")
+                .attr("src", `assets\\exported\\icon${Difficulty[diffChoice]}.png`)
+                .attr("alt", "icon" + Difficulty[diffChoice])
         $("#previousDiff").click(function() {
             if (diffChoice > 0) {
-                diffChoice--;
+                diffChoice--
             }
 
-            $("#Difficulty").text(Difficulty[diffChoice]);
-        });
+            $("#Difficulty")
+                .attr("src", `assets\\exported\\icon${Difficulty[diffChoice]}.png`)
+                .attr("alt", "icon" + Difficulty[diffChoice])
+            console.log(Difficulty[diffChoice])
+        })
 
         $("#nextDiff").click(function() {
             if (diffChoice < Difficulty.length - 1) {
-                diffChoice++;
+                diffChoice++
             }
-
-            $("#Difficulty").text(Difficulty[diffChoice]);
-        });
+            $("#Difficulty")
+                .attr("src", `assets\\exported\\icon${Difficulty[diffChoice]}.png`)
+                .attr("alt", "icon" + Difficulty[diffChoice])
+            console.log(Difficulty[diffChoice])
+        })
         $("#previousSong").click(function() {
             if (songChoice > 1) {
-                songChoice--;
-                loadSongInfo(songChoice);
+                songChoice--
+                loadSongInfo(songChoice)
             }
-        });
+        })
 
         $("#nextSong").click(function() {
-            songChoice++;
-            loadSongInfo(songChoice);
-        });
+            songChoice++
+            loadSongInfo(songChoice)
+        })
 
         $("form").submit(function(e){
             e.preventDefault()
         })
         $("#Play").click(function() {
-            let selectedDifficulty = Difficulty[diffChoice];
+            let selectedDifficulty = Difficulty[diffChoice]
 
-            localStorage.setItem("song", songChoice);
-            localStorage.setItem("diff", selectedDifficulty);
-
-            location.href = "PlayPage.html";
-        });
+            localStorage.setItem("song", songChoice)
+            localStorage.setItem("diff", selectedDifficulty)
+            localStorage.setItem("songVol", $("#songVol").val())
+            localStorage.setItem("hitPVol", $("#hitPVol").val())
+            localStorage.setItem("hitVol", $("#hitVol").val())
+            location.href = "PlayPage.html"
+        })
+        $("#settings").click(function(){
+            $("#settingsMenu").removeAttr("hidden")
+        })
+        $("#done").click(function(){
+            $("#settingsMenu").attr("hidden", true)
+        })
+        
     })
     
 </script>
@@ -99,6 +115,7 @@
         justify-content: center;
         align-items: center;
         background-color: black;
+        image-rendering: pixelated;
     }
     .container {
         background-image: url("assets\\exported\\choice bg.png");
@@ -116,23 +133,49 @@
         background-color: rgba(0,0,0,0.3);
         background-blend-mode: multiply;
     }
-    button{
-        border: none;
-        color: white;
-        background: #000;
+    .btns {
+        border: 2px solid #6d758d;
+        background: #333941;
+        font-family: "Doto", sans-serif;
         font-weight: 900;
+        color: white;
+        cursor: pointer;
+    }
+    .btns:hover {
+        border: 2px solid #8b93af;
+        background: #4a5462;
+        font-family: "Doto", sans-serif;
+        font-weight: 900;
+        color: white;
+        cursor: pointer;
     }
     .previous{
         background-image: url("assets\\exported\\arrow backward icon.png");
         width: 35px;
         height: 45px;
         background-color: transparent;
+        border: none;
+    }
+    .previous:hover{
+        background-image: url("assets\\exported\\arrow backward icon hover.png");
+        width: 35px;
+        height: 45px;
+        background-color: transparent;
+        border: none;
     }
     .next{
         background-image: url("assets\\exported\\arrow forward icon.png");
         width: 35px;
         height: 45px;
         background-color: transparent;
+        border: none;
+    }
+    .next:hover{
+        background-image: url("assets\\exported\\arrow forward icon hover.png");
+        width: 35px;
+        height: 45px;
+        background-color: transparent;
+        border: none;
     }
     #songArtist {
         width: 100%;
@@ -145,37 +188,123 @@
 
         margin: 0;
     }
-    #songSelection {
+    #menus {
         display: flex;
         align-items: center;
         justify-content: center;
         width: 400px;
     }
     #songInfo {
-    width: 400px;
-    flex-shrink: 0;
-    text-align: center;
-}
+        width: 400px;
+        flex-shrink: 0;
+        text-align: center;
+    }
+    .center{
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+    }
+    #diffSelect {
+        display: grid;
+        grid-template-columns: 35px 140px 35px;
+        justify-content: center;
+        align-items: center;
+        column-gap: 30px;
+    }
+
+    #DifficultyDiv {
+        width: 140px;
+        height: 165px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .previous, .next {
+        flex-shrink: 0;
+    }
+    #settingsMenu{
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+
+        top: 30%;
+        left: 30%;
+
+        width: 40%;
+        height: 40%;
+        margin: 0;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background-color: rgba(0, 0, 0, 0.75);
+
+        color: white;
+    }
+    .slider {
+        width: 100%;
+        height: 25px;
+        background: #333941;
+        outline: none;
+        opacity: 0.7;
+        border-radius: none;
+        border: none;
+    }
+    .slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 25px;
+        height: 25px;
+        border-radius: none;
+        border: none;
+        background: #6d758d;
+        cursor: pointer;
+    }
+    .slider::-moz-range-thumb {
+        width: 25px;
+        height: 25px;
+        background: #6d758d;
+        cursor: pointer;
+        border-radius: none;
+        border: none;
+    }
+    #settingsMenu > div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 70%;
+    }
+    #settingsMenu label,
+    #settingsMenu input {
+        width: 100%;
+    }
+
+    #done {
+        margin-top: 15px;
+    }
 </style>
 <body>
 <div class="container tint">
     <div class="row">
         <div class="col-7"> 
-            <div class="row" id="songSelection">
+            <div class="row" id="menus">
                 <div class="col-4">
                         <div class="row">
                             <div class="col-12">
-                                <button id="Play">Play track</button>
+                                <button id="Play" class="btns">Play track</button>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-12">
-                                <button id="return" onclick="location.href='WIPPage.html'">Settings</button>
+                                <button id="settings" class="btns">Settings</button>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-12">
-                                <button id="return" onclick="location.href='index.html'">Back</button>
+                                <button id="return" class="btns" onclick="location.href='index.html'">Back</button>
                             </div>
                         </div>
                 </div>
@@ -183,7 +312,7 @@
                     <form id="DifficultyChoice">
                         <div class="row">
                             <div class="col-12"> 
-                                <button id="return" onclick="location.href='WIPPage.html'">Chart editor</button>
+                                <button id="chart" class="btns" onclick="location.href='WIPPage.html'">Chart editor</button>
                             </div>
                         </div>
                         <div class="row">
@@ -191,15 +320,15 @@
                                 <p>Playing on:</p>
                             </div>
                         </div>
-                        <div class="row">
+                       <div id="diffSelect" class="row">
                             <div class="col-4">
-                                <button type="button" class="previous" id="previousDiff">ㅤ</button>
+                                <button type="button" class="previous" id="previousDiff"></button>
+                            </div>
+                            <div id="DifficultyDiv" class="col-4">
+                                <img id="Difficulty" src="" alt="">
                             </div>
                             <div class="col-4">
-                                <p id="Difficulty"></p>
-                            </div>
-                            <div class="col-4">
-                                <button type="button" class="next" id="nextDiff">ㅤ</button>
+                                <button type="button" class="next" id="nextDiff"></button>
                             </div>
                         </div>
                     </form>
@@ -218,6 +347,19 @@
             </div>
         </div>
         </div>
+        <div id="settingsMenu" class="center" hidden>
+                <div>
+                    <label for="songVol">Song Volume</label>
+                    <input type="range" min="0" max="5" value="1" class="slider" id="songVol" name="songVol">
+                    
+                    <label for="hitVol">Hit Volume</label>
+                    <input type="range" min="0" max="5" value="5" class="slider" id="hitVol" name="hitVol">
+                    
+                    <label for="hitPVol">Perfect hit Volume</label>
+                    <input type="range" min="0" max="5" value="4" class="slider" id="hitPVol" name="hitPVol">
+                    
+                    <button id="done" class="btns">Done</button>
+                </div>
     </div>
 </div>
     
