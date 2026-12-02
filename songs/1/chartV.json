@@ -116,6 +116,18 @@
         { "time": 49400, "lane": "L"},
         { "time": 49600, "lane": "MR"},
         
-        { "time": 50200, "lane": "MR", "comment": "Brain's on fire"}
+        { "time": 50500, "lane": "MR", "comment": "Brain's on fire"},
+        { "time": 50700, "lane": "R"},
+        { "time": 51200, "lane": "MR"},
+        { "time": 51600, "lane": "ML"},
+        { "time": 51800, "lane": "ML"},
+
+        { "time": 52200, "lane": "MR", "comment": "As the floor"},
+        { "time": 52600, "lane": "R"},
+        { "time": 52800, "lane": "MR"},
+
+        { "time": 53600, "lane": "R"},
+        { "time": 53700, "lane": "ML"},
+        { "time": 54000, "lane": "L"}
     ]
 } 
