@@ -67,6 +67,7 @@
     let paused = false
     let pauseStart = 0
     let chart
+    let songInfo
     let nextNote = 0
     let songStart
     let path = "songs/1/chartV.json"
@@ -75,12 +76,14 @@
     let song = localStorage.getItem("song")
     let difficulty = localStorage.getItem("diff")
     let chartPath = `songs/${song}/chart${difficulty}.json`
+    let songInfoPath = `songs/${song}/info.json`
     $("#ChartFinish").attr("hidden", true)
 
         async function loadChart() {
-            const response = await fetch(chartPath)
-            chart = await response.json()
-            
+            const responseC = await fetch(chartPath)
+            const responseI = await fetch(songInfoPath)
+            chart = await responseC.json()
+            songInfo = await responseI.json()
             $("#songAudio").attr("src", `songs/${song}/song.wav`)
             $("#mv").attr("src", `songs/${song}/mv.mp4`)
             $("#mv").prop("controls", false)

@@ -1,5 +1,5 @@
 {
-    "length": "171000",
+    "length": "150600",
     "notes": [
         { "time": 4100, "lane": "L", "comment" : "Who's dancing now"},
         { "time": 4300, "lane": "MR" },
@@ -87,11 +87,11 @@
         { "time": 40700, "lane": "R" },
         { "time": 40800, "lane": "MR" },
 
-        { "time": 41900, "lane": "MR" },
-        { "time": 42000, "lane": "ML" },
+        { "time": 41600, "lane": "MR" },
+        { "time": 41700, "lane": "ML" },
 
-        { "time": 42950, "lane": "ML" },
-        { "time": 43100, "lane": "MR" },
+        { "time": 42400, "lane": "ML" },
+        { "time": 42500, "lane": "MR" },
 
         { "time": 44100, "lane": "L", "comment" : "Back and forth"},
         { "time": 44100, "lane": "ML" },
@@ -107,7 +107,6 @@
         { "time": 47000, "lane": "ML" },
         { "time": 47500, "lane": "MR" },
         { "time": 47700, "lane": "L" },
-        { "time": 47900, "lane": "MR" },
 
         { "time": 48200, "lane": "MR", "comment": "Focus after focus"},
         { "time": 48200, "lane": "R"},
@@ -115,6 +114,8 @@
 
         { "time": 49400, "lane": "ML"},
         { "time": 49400, "lane": "L"},
-        { "time": 49600, "lane": "MR"}
+        { "time": 49600, "lane": "MR"},
+        
+        { "time": 50200, "lane": "MR", "comment": "Brain's on fire"}
     ]
 } 
