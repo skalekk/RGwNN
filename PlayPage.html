@@ -326,19 +326,18 @@
         
         $(document).on("keydown", async function(event){
                 if (!songStarted) {
+                        try {
+                            $("#startInfo").text("ㅤ")
+                            $("#songAudio").prop("volume", (0.075 * volume))
+                            $('#mv').trigger('play')
+                            $("#songAudio").trigger('play')
+                            songStarted = true
+                            songStart = performance.now()
 
-                    try {
-                        $("#startInfo").text("")
-                        $("#songAudio").prop("volume", (0.075 * volume))
-                        $('#mv').trigger('play')
-                        $("#songAudio").trigger('play')
-                        songStarted = true
-                        songStart = performance.now()
-
-                        requestAnimationFrame(chartUpdate)
-                    } catch (error) {
-                        console.error("Could not start song:", error)
-                    }
+                            requestAnimationFrame(chartUpdate)
+                        } catch (error) {
+                            console.error("Could not start song:", error)
+                        }
 
                     return
                 }
@@ -386,19 +385,20 @@
                 pauseGame()
         })
         $(document).on("visibilitychange", function(){
-            if (document.hidden && !paused) {
+            if (document.hidden && !paused && songStarted) {
                 pauseGame();
             }
         });
     })
 </script>
 <style>
-    html, body {
+      html, body {
         width: 100%;
         height: 100%;
         margin: 0;
         padding: 0;
         overflow: hidden;
+        image-rendering: pixelated;
     }
 
     .main {
@@ -409,26 +409,26 @@
     }
     .noteL{
         background-color: #bc4a9b;
-        width: 50px;
-        height: 10px;
+        width: 2vw;
+        height: 0.9vh;
         transform: translateY(1vh);
     }
     .noteML{
         background-color: #f5a097;
-        width: 50px;
-        height: 10px;
+        width: 2vw;
+        height: 0.9vh;
         transform: translateY(1vh);
     } 
     .noteMR{
         background-color: #59c135;
-        width: 50px;
-        height: 10px;
+        width: 2vw;
+        height: 0.9vh;
         transform: translateY(1vh);
     }
     .noteR{
         background-color: #20d6c7;
-        width: 50px;
-        height: 10px;
+        width: 2vw;
+        height: 0.9vh;
         transform: translateY(1vh);
     }
     .center {
@@ -449,9 +449,25 @@
     justify-content: flex-start;
     align-items: start;
     }
+    #keyL{
+        height: 40vh;
+        width: 3vw;
+    }
+    #keyML{
+        height: 40vh;
+        width: 3vw;
+    }
+    #keyMR{
+        height: 40vh;
+        width: 3vw;
+    }
+    #keyR{
+        height: 40vh;
+        width: 3vw;
+    }
     #noteArea{
         height: 75vh;
-        padding: 10px;
+        padding: 1vh;
     }
     .visual{
         background-color: #23674e;
@@ -517,7 +533,7 @@
     }
     .spawnBgEnd{
         background-color: #4a5462;
-        height: 60px;
+        height: 4.7vh;
         border: 1px solid #333941;
         border-top: none;
     }
@@ -532,8 +548,8 @@
         position: absolute;
         left: 50%;
         top: 52%;
-        width: 389px;
-        height: 210px;
+        width: 15.2vw;
+        height: 16vh;
         transform: translate(-50%, -50%);
         object-fit: fill;
     }
@@ -541,15 +557,18 @@
         position: absolute;
 
         left: 25%;
-        top: 10%;
+        top: 2%;
 
         object-fit: fill;
     }
     #pauseIcon {
         position: absolute;
 
-        left: 55%;
-        top: 40%;
+        width: 3.60vw;
+        height: 9.40vh;
+
+        left: 54.7vw;
+        top: 40vh;
 
         object-fit: fill;
     }
@@ -590,33 +609,23 @@
                     <div class="row w-50 h-25">
                         <div class="col-3 center keyL spawnBgEnd">
                             <img id="keyL" src="assets\exported\KeyUnpressed.png" alt="unpressed key">
-                            <p id="keyLInfo" class="font">D</p>
+                            <p id="keyLInfo" class="font">D</p> 
+                            <p id="scoreInfo" class="font">Score 0</p>
                         </div> 
                         <div id="b2" class="col-3 center keyML spawnBgEnd">
                             <img id="keyML" src="assets\exported\KeyUnpressed.png" alt="unpressed key">
                             <p id="keyMLInfo" class="font" >F</p>
+                            <p id="missInfo" class="font">Misses 0</p>
                         </div> 
                         <div id="b3" class="col-3 center keyMR spawnBgEnd">
                             <img id="keyMR" src="assets\exported\KeyUnpressed.png" alt="unpressed key">
                             <p id="keyMRInfo" class="font">J</p>
+                            <p id="rankInfo" class="font">Rank </p>
                         </div>
                         <div id="b4" class="col-3 center keyR spawnBgEnd">
                             <img id="keyR" src="assets\exported\KeyUnpressed.png" alt="unpressed key">
                             <p id="keyRInfo" class="font">K</p>
-                        </div>
-                        <div class="row" id="info">
-                            <div class="col-3">
-                                <p id="scoreInfo" class="font">Score: 0</p>
-                            </div>
-                            <div class="col-3">
-                                <p id="missInfo" class="font">Misses: 0</p>
-                            </div>
-                            <div class="col-3">
-                                <p id="rankInfo" class="font">Rank: </p>
-                            </div>
-                            <div class="col-3">
-                                <p id="comboInfo" class="font">Combo: </p>
-                            </div>
+                            <p id="comboInfo" class="font">Combo </p>
                         </div>
                     </div>
                 </div>
