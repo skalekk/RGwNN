@@ -78,7 +78,17 @@
     let chartPath = `songs/${song}/chart${difficulty}.json`
     let songInfoPath = `songs/${song}/info.json`
     $("#ChartFinish").attr("hidden", true)
+        // function sizeCorrect(){
+        //         const baseWidth = 2560;
+        //         const baseHeight = 1440;
 
+        //         const scaleX = window.innerWidth / baseWidth;
+        //         const scaleY = window.innerHeight / baseHeight;
+
+        //         const scale = Math.min(scaleX, scaleY);
+
+        //         document.documentElement.style.zoom = scale;
+        //    }
         async function loadChart() {
             const responseC = await fetch(chartPath)
             const responseI = await fetch(songInfoPath)
@@ -312,7 +322,13 @@
 
                 return
         }
+    $(document).on("load", function(){
+        sizeCorrect()
+        console.log(screen.width)
+    })
     $(function(){
+        //sizeCorrect()
+        console.log(screen.width)
         if (window.chrome) {
             document.body.classList.add("chromium");
         }
@@ -409,26 +425,26 @@
     }
     .noteL{
         background-color: #bc4a9b;
-        width: 50px;
-        height: 10px;
+        width: 2vw;
+        height: 0.9vh;
         transform: translateY(1vh);
     }
     .noteML{
         background-color: #f5a097;
-        width: 50px;
-        height: 10px;
+        width: 2vw;
+        height: 0.9vh;
         transform: translateY(1vh);
     } 
     .noteMR{
         background-color: #59c135;
-        width: 50px;
-        height: 10px;
+        width: 2vw;
+        height: 0.9vh;
         transform: translateY(1vh);
     }
     .noteR{
         background-color: #20d6c7;
-        width: 50px;
-        height: 10px;
+        width: 2vw;
+        height: 0.9vh;
         transform: translateY(1vh);
     }
     .center {
@@ -449,9 +465,25 @@
     justify-content: flex-start;
     align-items: start;
     }
+    #keyL{
+        height: 40vh;
+        width: 3vw;
+    }
+    #keyML{
+        height: 40vh;
+        width: 3vw;
+    }
+    #keyMR{
+        height: 40vh;
+        width: 3vw;
+    }
+    #keyR{
+        height: 40vh;
+        width: 3vw;
+    }
     #noteArea{
         height: 75vh;
-        padding: 10px;
+        padding: 1vh;
     }
     .visual{
         background-color: #23674e;
@@ -517,7 +549,7 @@
     }
     .spawnBgEnd{
         background-color: #4a5462;
-        height: 60px;
+        height: 4.7vh;
         border: 1px solid #333941;
         border-top: none;
     }
@@ -532,8 +564,8 @@
         position: absolute;
         left: 50%;
         top: 52%;
-        width: 389px;
-        height: 210px;
+        width: 15.2vw;
+        height: 16vh;
         transform: translate(-50%, -50%);
         object-fit: fill;
     }
@@ -541,14 +573,17 @@
         position: absolute;
 
         left: 25%;
-        top: 10%;
+        top: 2%;
 
         object-fit: fill;
     }
     #pauseIcon {
         position: absolute;
 
-        left: 55%;
+        width: 3.60vw;
+        height: 9.40vh;
+
+        left: 55.2%;
         top: 40%;
 
         object-fit: fill;
@@ -570,8 +605,8 @@
         <div id="gameArea">
             <div class="row">
             <div class="container col-6" id="visualArea">
-            <div class="col-12 h-100 bg-primary visualArea">
-                <video controls width="389" id="mv" height="210" muted>
+            <div class="col-12 h-100 visualArea">
+                <video id="mv" muted>
                     <source src="" type="video/mp4">
                 </video>
             </div>
@@ -649,7 +684,7 @@
                 <button onclick="location.href='ChoicePage.html'" class="btns">Back to track select</button>
             </div>
             <div id="pauseIcon" hidden>
-                <img src="assets\exported\arrow forward icon.png" alt="pause" width="70" height="90">
+                <img src="assets\exported\arrow forward icon.png" alt="pause">
             </div>
         </div>
     </div>
