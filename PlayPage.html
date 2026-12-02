@@ -325,7 +325,7 @@
         $("#songAudio").prop("volume", 0.5)
         
         $(document).on("keydown", async function(event){
-                if (!songStarted) {
+                if (!songStarted && event.code !== "Alt") {
                         try {
                             $("#startInfo").text("ㅤ")
                             $("#songAudio").prop("volume", (0.075 * volume))
