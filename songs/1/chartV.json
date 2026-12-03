@@ -128,6 +128,36 @@
 
         { "time": 53600, "lane": "R"},
         { "time": 53700, "lane": "ML"},
-        { "time": 54000, "lane": "L"}
+        { "time": 54000, "lane": "L"},
+
+        { "time": 54500, "lane": "ML", "comment": "Gets soaked with sweat"},
+        { "time": 54700, "lane": "ML"},
+
+        { "time": 54900, "lane": "L"},
+        { "time": 55100, "lane": "ML"},
+        { "time": 55300, "lane": "MR"},
+        
+        { "time": 55800, "lane": "MR"},
+        { "time": 56000, "lane": "MR"},
+
+        { "time": 56400, "lane": "L", "comment": "Day turns into night"},
+        { "time": 56600, "lane": "ML"},
+        
+        { "time": 57400, "lane": "ML"},
+        { "time": 57600, "lane": "MR"},
+        { "time": 57800, "lane": "R"},
+
+        { "time": 60250, "lane": "ML", "comment": "Ah, the tension melts away"},
+        { "time": 60250, "lane": "MR"},
+
+        { "time": 60800, "lane": "ML"},
+        { "time": 61000, "lane": "MR"},
+
+        { "time": 61300, "lane": "R"},
+        { "time": 61900, "lane": "R"},
+        { "time": 62900, "lane": "R"},
+
+        { "time": 63400, "lane": "MR"},
+        { "time": 63800, "lane": "R"}
     ]
 } 
