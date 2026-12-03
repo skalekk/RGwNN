@@ -1,5 +1,7 @@
 Aby testować/grać wejdź na https://skalekk.github.io/RGwNN/.
 
+aktualnie jedyny grywalny układ to układ dla wocalu pod ikonką mikrofonu
+
 Wymagania projektu
 Przeglądarkowa gra rytmiczna
 Strona internetowa z grą rytmiczną, w której gracz naciska odpowiednie klawisze w rytm wybranego utworu muzycznego.
