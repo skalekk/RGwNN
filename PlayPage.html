@@ -72,6 +72,7 @@
     let songStart
     let path = "songs/1/chartV.json"
     let chartFinished = false
+    let gameFinish = false
     let activeNotes = []
     let song = localStorage.getItem("song")
     let difficulty = localStorage.getItem("diff")
@@ -137,10 +138,10 @@
             let target = 58.9
 
             let laneNotes = activeNotes.filter(note =>
-                note.laneName === laneName && !note.hit
+                note.laneName == laneName && !note.hit
             )
 
-            if (laneNotes.length === 0) return
+            if (laneNotes.length == 0) return
 
             let closestNote = laneNotes.reduce((closest, note) => {
                 return Math.abs(note.position - target) <
@@ -194,7 +195,7 @@
                 }
 
                 // Note was missed
-                if (note.position >= 61) {
+                if (note.position >= 62) {
                     rankMessage()
                     removeNote(note)
                     return
@@ -226,9 +227,9 @@
                     combo++
                     bestCombo = Math.max(bestCombo, combo)
                     noteCount++
-                    $("#comboInfo").text("Combo: " + combo)
-                    $("#scoreInfo").text("Score: " + score)
-                    $("#rankInfo").text("Rank: Clean")
+                    $("#comboInfo").text("Combo " + combo)
+                    $("#scoreInfo").text("Score " + score)
+                    $("#rankInfo").text("Rank Clean")
                     hitSoundP.currentTime = 0
                     hitSoundP.play()
                     break
@@ -238,9 +239,9 @@
                     combo++
                     bestCombo = Math.max(bestCombo, combo)
                     noteCount++
-                    $("#comboInfo").text("Combo: " + combo)
-                    $("#scoreInfo").text("Score: " + score)
-                    $("#rankInfo").text("Rank: Alright")
+                    $("#comboInfo").text("Combo " + combo)
+                    $("#scoreInfo").text("Score " + score)
+                    $("#rankInfo").text("Rank Alright")
                     hitSound.currentTime = 0
                     hitSound.play()
                     break
@@ -250,9 +251,9 @@
                     bestCombo = Math.max(bestCombo, combo)
                     badCount++
                     noteCount++
-                    $("#comboInfo").text("Combo: " + combo)
-                    $("#scoreInfo").text("Score: " + score)
-                    $("#rankInfo").text("Rank: awful")
+                    $("#comboInfo").text("Combo " + combo)
+                    $("#scoreInfo").text("Score " + score)
+                    $("#rankInfo").text("Rank awful")
                     hitSound.currentTime = 0
                     hitSound.play()
                     break
@@ -260,13 +261,11 @@
                     combo = 0
                     missCount++
                     noteCount++
-                    if(score != 0){
-                        score -= 10
-                        $("#scoreInfo").text("Score: " + score)
-                    }
-                    $("#comboInfo").text("Combo: " + combo)
-                    $("#missInfo").text("Misses: " + missCount)
-                    $("#rankInfo").text("Rank: Miss")
+                    score -= 10
+                    $("#scoreInfo").text("Score: " + score)
+                    $("#comboInfo").text("Combo " + combo)
+                    $("#missInfo").text("Misses " + missCount)
+                    $("#rankInfo").text("Rank Miss")
                     break
                 } 
         }
@@ -288,6 +287,7 @@
                 }
                 $("#mv").trigger('pause')
                 $("#songAudio").trigger('pause')
+                gameFinish = true
             }
         }
         window.onload = function(){
@@ -319,8 +319,6 @@
         rythm = 50
         combo = 0
         missCount = 0
-        $("#hitSoundP").prop("volume", (0.075 * volumeHitP))
-        $("#hitSound").prop("volume", (0.075 * volumeHit))
         loadChart()
         $("#songAudio").prop("volume", 0.5)
         
@@ -328,7 +326,9 @@
                 if (!songStarted && event.code !== "Alt") {
                         try {
                             $("#startInfo").text("ㅤ")
-                            $("#songAudio").prop("volume", (0.075 * volume))
+                            $("#songAudio").prop("volume", (0.015 * volume))
+                            $("#hitSoundP").prop("volume", (0.015 * volumeHitP))
+                            $("#hitSound").prop("volume", (0.015 * volumeHit))
                             $('#mv').trigger('play')
                             $("#songAudio").trigger('play')
                             songStarted = true
@@ -341,14 +341,14 @@
 
                     return
                 }
-            if (event.code === "Space" && songStarted) {
+            if (event.code == "Space" && songStarted && !gameFinish) {
                 pauseGame()
             }  
             for (const [laneName, lane] of Object.entries(lanes)) {
                 if(event.key.toLowerCase() == "r"){
                     location.reload()
                 }
-                if (event.key.toLowerCase() === lane.key.toLowerCase() && !lane.pressed) {
+                if (event.key.toLowerCase() == lane.key.toLowerCase() && !lane.pressed && !gameFinish && !paused) {
 
                     lane.pressed = true
 
@@ -367,7 +367,7 @@
 
              for (const [laneName, lane] of Object.entries(lanes)) {
 
-                if (event.key.toLowerCase() === lane.key.toLowerCase()) {
+                if (event.key.toLowerCase() == lane.key.toLowerCase() && !gameFinish) {
 
                     lane.pressed = false
 
@@ -381,11 +381,11 @@
 
         })
         $(window).on("blur", function(){
-            if(!paused && songStarted)
+            if(!paused && songStarted && !gameFinish)
                 pauseGame()
         })
         $(document).on("visibilitychange", function(){
-            if (document.hidden && !paused && songStarted) {
+            if (document.hidden && !paused && songStarted && !gameFinish) {
                 pauseGame();
             }
         });
