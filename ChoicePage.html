@@ -23,7 +23,6 @@
             if (!response.ok) {
                 throw new Error("Couldn't load song information")
             }
-
             SongInfo = await response.json()
             $("#songVinyl")
                 .attr("src", pathVinyl)
@@ -43,7 +42,6 @@
     $(function(){
         loadSongInfo(1)
         const Difficulty = ["D", "G", "B", "V"]
-        var choice = 0
         $("#Difficulty")
                 .attr("src", `assets\\exported\\icon${Difficulty[diffChoice]}.png`)
                 .attr("alt", "icon" + Difficulty[diffChoice])
@@ -51,7 +49,6 @@
             if (diffChoice > 0) {
                 diffChoice--
             }
-
             $("#Difficulty")
                 .attr("src", `assets\\exported\\icon${Difficulty[diffChoice]}.png`)
                 .attr("alt", "icon" + Difficulty[diffChoice])
@@ -259,7 +256,7 @@
         box-sizing: border-box;
     }
 
-    /* Chromium and Brave */
+    /* Chromium */
     .slider::-webkit-slider-runnable-track {
         width: 100%;
         height: 25px;
@@ -314,81 +311,81 @@
     }
 </style>
 <body>
-<div class="container tint">
-    <div class="row">
-        <div class="col-7"> 
-            <div class="row" id="menus">
-                <div class="col-4">
-                        <div class="row">
-                            <div class="col-12">
-                                <button id="Play" class="btns">Play track</button>
+    <div class="container tint">
+        <div class="row">
+            <div class="col-7"> 
+                <div class="row" id="menus">
+                    <div class="col-4">
+                            <div class="row">
+                                <div class="col-12">
+                                    <button id="Play" class="btns">Play track</button>
+                                </div>
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-12">
-                                <button id="settings" class="btns">Settings</button>
+                            <div class="row">
+                                <div class="col-12">
+                                    <button id="settings" class="btns">Settings</button>
+                                </div>
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-12">
-                                <button id="return" class="btns" onclick="location.href='index.html'">Back</button>
+                            <div class="row">
+                                <div class="col-12">
+                                    <button id="return" class="btns" onclick="location.href='index.html'">Back</button>
+                                </div>
                             </div>
-                        </div>
+                    </div>
+                    <div class="col-8">
+                        <form id="DifficultyChoice">
+                            <div class="row">
+                                <div class="col-12"> 
+                                    <button id="chart" class="btns" onclick="location.href='WIPPage.html'">Chart editor</button>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <p>Playing on:</p>
+                                </div>
+                            </div>
+                        <div id="diffSelect" class="row">
+                                <div class="col-4">
+                                    <button type="button" class="previous" id="previousDiff"></button>
+                                </div>
+                                <div id="DifficultyDiv" class="col-4">
+                                    <img id="Difficulty" src="" alt="">
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="next" id="nextDiff"></button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
                 </div>
-                <div class="col-8">
-                    <form id="DifficultyChoice">
-                        <div class="row">
-                            <div class="col-12"> 
-                                <button id="chart" class="btns" onclick="location.href='WIPPage.html'">Chart editor</button>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-12">
-                                <p>Playing on:</p>
-                            </div>
-                        </div>
-                       <div id="diffSelect" class="row">
-                            <div class="col-4">
-                                <button type="button" class="previous" id="previousDiff"></button>
-                            </div>
-                            <div id="DifficultyDiv" class="col-4">
-                                <img id="Difficulty" src="" alt="">
-                            </div>
-                            <div class="col-4">
-                                <button type="button" class="next" id="nextDiff"></button>
-                            </div>
-                        </div>
+            </div>
+            <div class="col-5">
+                <div id="songInfo">
+                    <p id="songName"></p>
+                    <form id="SongChoice">
+                        <button type="button" class="previous" id="previousSong">ㅤ</button>
+                        <img src="" alt="" id="songVinyl">
+                        <button type="button" class="next" id="nextSong">ㅤ</button>
                     </form>
+                    <p id="songArtist"></p>
                 </div>
             </div>
-        </div>
-        <div class="col-5">
-            <div id="songInfo">
-                <p id="songName"></p>
-                <form id="SongChoice">
-                    <button type="button" class="previous" id="previousSong">ㅤ</button>
-                    <img src="" alt="" id="songVinyl">
-                    <button type="button" class="next" id="nextSong">ㅤ</button>
-                </form>
-                <p id="songArtist"></p>
             </div>
+            <div id="settingsMenu" class="center" hidden>
+                    <div>
+                        <label for="songVol">Song Volume</label>
+                        <input type="range" min="0" max="5" value="1" class="slider" id="songVol" name="songVol">
+                        
+                        <label for="hitVol">Hit Volume</label>
+                        <input type="range" min="0" max="5" value="3" class="slider" id="hitVol" name="hitVol">
+                        
+                        <label for="hitPVol">Perfect hit Volume</label>
+                        <input type="range" min="0" max="5" value="4" class="slider" id="hitPVol" name="hitPVol">
+                        
+                        <button id="done" class="btns">Done</button>
+                    </div>
         </div>
-        </div>
-        <div id="settingsMenu" class="center" hidden>
-                <div>
-                    <label for="songVol">Song Volume</label>
-                    <input type="range" min="0" max="5" value="1" class="slider" id="songVol" name="songVol">
-                    
-                    <label for="hitVol">Hit Volume</label>
-                    <input type="range" min="0" max="5" value="3" class="slider" id="hitVol" name="hitVol">
-                    
-                    <label for="hitPVol">Perfect hit Volume</label>
-                    <input type="range" min="0" max="5" value="4" class="slider" id="hitPVol" name="hitPVol">
-                    
-                    <button id="done" class="btns">Done</button>
-                </div>
     </div>
-</div>
     
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 </body>
