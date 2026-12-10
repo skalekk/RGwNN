@@ -57,10 +57,11 @@
         }
     }
     
-    let songStart
+    let songDuration
     let songStarted
     let paused = false
     let pauseStart = 0
+    let length
 
     let combo = 0
     let bestCombo = 0
@@ -85,20 +86,34 @@
 
 $("#ChartFinish").attr("hidden", true)
 
-    async function loadChart() {
+async function loadChart() {
     const responseC = await fetch(chartPath)
     const responseI = await fetch(songInfoPath)
     chart = await responseC.json()
     songInfo = await responseI.json()
+    
     $("#songAudio").attr("src", `songs/${song}/song.wav`)
     $("#mv").attr("src", `songs/${song}/mv.mp4`)
     $("#mv").prop("controls", false)
 
 }
 
+function updateTimer(elapsed) {
+    if(!paused){
+    let progress = (elapsed / chart.time) * 100
+    let timeLeft = (chart.time - elapsed)
+    length = (timeLeft/1000)/60
+    $("#songTimeInfo").text(length.toFixed(2).replace(".", ':'))
+    $("#songTimeBar").css("width", `${progress}%`)
+    }else
+        return
+}
+
 function chartUpdate(timestamp) {
-    let elapsed = timestamp - songStart
+    let elapsed = timestamp - songDuration
     let travelTime = (58.9 / scrollSpeed) * 1000
+
+    updateTimer(elapsed)
 
     if (paused) {
         requestAnimationFrame(chartUpdate)
@@ -310,7 +325,7 @@ function pauseGame(){
         $("#mv").trigger('pause')
     } else {
         const pauseDuration = performance.now() - pauseStart
-        songStart += pauseDuration
+        songDuration += pauseDuration
         paused = false
         $("#pauseIcon").attr("hidden", true)
         $("#songAudio").trigger('play')
@@ -340,7 +355,7 @@ $(function(){
                 $('#mv').trigger('play')
                 $("#songAudio").trigger('play')
                 songStarted = true
-                songStart = performance.now()
+                songDuration = performance.now()
 
                 requestAnimationFrame(chartUpdate)
             } catch (error) {
@@ -361,7 +376,7 @@ $(function(){
                 $(lane.image).attr(
                     "src",
                     "assets\\exported\\KeyPressed.png"
-                )
+                ).css("scale", "0.9")
             }
         }
     })
@@ -372,7 +387,7 @@ $(document).on("keyup", function(event){
             $(lane.image).attr(
             "src",
             "assets\\exported\\KeyUnpressed.png"
-            )
+            ).css("scale", "1")
         }
     }
 })
@@ -386,8 +401,8 @@ $(document).on("visibilitychange", function(){
         }
     });
 })
-</script>
-<style>
+    </script>
+    <style>
       html, body {
         width: 100%;
         height: 100%;
@@ -577,7 +592,39 @@ $(document).on("visibilitychange", function(){
     .chromium #mv {
         top: 52.09116%;
     }
-</style>
+
+    #songTime {
+    width: 100%;
+    background-color: #333941;
+    height: 2vh;
+    padding: 0.4vh;
+    }
+    #songTimeBar {
+    width: 0%;
+    height: 1.25vh;
+    background-color: #bc4a9b;
+    }
+    #songTimeInfo{
+        position:relative;
+
+        top: -0.25vh;
+        left: 5.25vw;
+
+        object-fit: fill;
+    }
+    #shadow {
+    background-image: linear-gradient(to top, rgba(51,57,65,0), rgba(51,57,65,1));
+    position:absolute;
+
+        top: 3.1vh;
+        left: 25.05vw;
+
+        width: 12.2vw;
+        height: 6vh;
+
+        object-fit: fill;
+    }
+    </style>
 <audio id="hitSound" src="assets/sounds/hit.mp3"></audio>
 <audio id="hitSoundP" src="assets/sounds/perfectHit.mp3"></audio>
 <audio id="songAudio"></audio>
@@ -592,7 +639,15 @@ $(document).on("visibilitychange", function(){
             </div>
         </div>
         <div id="noteArea" class="container col-6">
-            <div class="row w-50 h-75">
+                <div class="row w-50 h-3">   
+                <div id="songTime" class="col-3">
+                        <div id="songTimeBar">
+                            <p id="songTimeInfo" class="font">0:00</p>
+                        </div>
+                    </div>
+                <div id="shadow"></div>
+                </div> 
+                <div class="row w-50 h-75">
                 <div id="spawnL" class="col-3 center spawnBg">
                 </div>
                 <div id="spawnML" class="col-3 center spawnBg">
