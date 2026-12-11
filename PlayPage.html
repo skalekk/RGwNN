@@ -71,6 +71,7 @@
     let goodCount = 0
     let badCount = 0
     let score = 0
+    let grade
     
     let chart
     let songInfo
@@ -282,10 +283,10 @@ function hitCheck(laneName) {
     let difference = closestNote.position - target
     let distance = Math.abs(difference)
 
-    if (distance <= 2) {
+    if (distance <= 2.5) {
         closestNote.hit = true
         rankMessage(1)
-    } else if (distance <= 3) {
+    } else if (distance <= 3.5) {
         closestNote.hit = true
         rankMessage(2)
     } else if (distance <= 4) {
@@ -297,12 +298,40 @@ function hitCheck(laneName) {
 function checkGameFinished() {
     if (chartFinished && activeNotes.length === 0) {
         console.log("Chart finished")
+        let bestPossibleScore = noteCount * 100
+        let finalScore = Math.abs((score / bestPossibleScore) * 100)
+        console.log(finalScore)
+        console.log(noteCount)
+        console.log(bestPossibleScore)
+
+        if(finalScore <= 50){
+            grade = "F"
+        }
+        else if(finalScore <= 69){
+            grade = "D"
+        }
+        else if(finalScore <= 79){
+            grade = "C"
+        }
+        else if(finalScore <= 89){
+            grade = "B"
+        }
+        else if (finalScore <= 90){
+            grade = "A"
+        }
+        else if (finalScore <= 99){
+            grade = "A+"
+        }else{
+            grade = "S"
+            $("#scoreSummary").css("color", "#bc4a9b")
+        }
+
         $("#ChartFinish").removeAttr("hidden")
         $("#summaryPerfect").text("Cleans: " + perfectCount)
         $("#summaryGood").text("Alrights: " + goodCount)
         $("#summaryBad").text("Awfuls: " + badCount)
         $("#summaryMiss").text("Misses: " + missCount)
-        $("#scoreSummary").text("Score: " + score)
+        $("#scoreSummary").text("Score: " + score + " " + grade)
 
         if(combo == noteCount){
             $("#summaryCombo").text("Perfect combo: " + bestCombo + "!").css("color", "#bc4a9b")
@@ -380,7 +409,7 @@ $(function(){
             }
         }
     })
-$(document).on("keyup", function(event){
+    $(document).on("keyup", function(event){
     for (const [laneName, lane] of Object.entries(lanes)) {
         if (event.key.toLowerCase() == lane.key.toLowerCase() && !gameFinish && !paused) {
             lane.pressed = false
@@ -391,11 +420,11 @@ $(document).on("keyup", function(event){
         }
     }
 })
-$(window).on("blur", function(){
+    $(window).on("blur", function(){
     if(!paused && songStarted && !gameFinish)
         pauseGame()
 })
-$(document).on("visibilitychange", function(){
+    $(document).on("visibilitychange", function(){
     if (document.hidden && !paused && songStarted && !gameFinish) {
         pauseGame();
         }
@@ -617,7 +646,7 @@ $(document).on("visibilitychange", function(){
     position:absolute;
 
         top: 3.1vh;
-        left: 25.05vw;
+        left: 25.009vw;
 
         width: 12.2vw;
         height: 6vh;
