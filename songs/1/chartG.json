@@ -1,6 +1,9 @@
 {
     "time": "171000",
     "notes": [
-        { "time": 4100, "lane": "L", "comment" : "Who's dancing now"}
+        { "time": 4100, "lane": "L", "comment" : "Who's dancing now"},
+        { "time": 4200, "lane": "ML"},
+        { "time": 4300, "lane": "MR"},
+        { "time": 4400, "lane": "R"}
     ]
 } 
